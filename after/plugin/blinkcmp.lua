@@ -5,7 +5,7 @@ require('blink.cmp').setup({
     ['<C-n>'] = { 'show', 'select_next', 'fallback' },
     ['<C-p>'] = { 'show', 'select_prev', 'fallback' },
     ['<Tab>'] = { 'select_next', 'accept', 'fallback' },
-    ['<CR>'] = { 'accept', 'fallback' },
+    ['<CR>'] = { 'fallback' },
     ["<C-up>"] = { "scroll_documentation_up", "fallback" },
     ["<C-down>"] = { "scroll_documentation_down", "fallback" },
   },
@@ -41,5 +41,4 @@ require('blink.cmp').setup({
     },
   },
 })
-
 
