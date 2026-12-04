@@ -1,8 +1,21 @@
 local lsp = require('lsp-zero')
 
+vim.lsp.config('kotlin_language_server', {
+  before_init = function(params, config)
+    -- Keep each project's database in Neovim's cache directory.
+    local root = vim.fs.normalize(config.root_dir or vim.fn.getcwd())
+    local storage_path = vim.fn.stdpath('cache') .. '/kotlin-language-server/' .. vim.fn.sha256(root)
+    vim.fn.mkdir(storage_path, 'p')
+
+    config.init_options = config.init_options or {}
+    config.init_options.storagePath = storage_path
+    params.initializationOptions = config.init_options
+  end,
+})
+
 require('mason').setup({})
 require('mason-lspconfig').setup({
-  ensure_installed = { 'rust_analyzer', 'clangd', 'zls', 'lua_ls' },
+  ensure_installed = { 'rust_analyzer', 'clangd', 'zls', 'lua_ls', 'kotlin_language_server', 'jdtls' },
   handlers = {
     lsp.default_setup,
   },
