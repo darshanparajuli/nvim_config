@@ -16,6 +16,9 @@ vim.lsp.config('kotlin_language_server', {
 require('mason').setup({})
 require('mason-lspconfig').setup({
   ensure_installed = { 'rust_analyzer', 'clangd', 'zls', 'lua_ls', 'kotlin_language_server', 'jdtls' },
+  automatic_enable = {
+    exclude = { 'kotlin_language_server', 'jdtls' },
+  },
   handlers = {
     lsp.default_setup,
   },

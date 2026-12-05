@@ -1,6 +1,6 @@
 require('nvim-treesitter.config').setup {
   -- Add languages to be installed here that you want installed for treesitter
-  ensure_installed = { 'c', 'cpp', 'go', 'python', 'lua', 'rust', 'zig', 'kotlin' },
+  ensure_installed = { 'c', 'cpp', 'go', 'python', 'lua', 'rust', 'zig', 'kotlin', 'java' },
 
   highlight = { enable = true },
   indent = { enable = true, disable = { 'python' } },
